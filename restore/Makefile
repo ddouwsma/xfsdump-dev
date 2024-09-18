@@ -76,7 +76,8 @@ LOCALS = \
 	namreg.c \
 	node.c \
 	tree.c \
-	win.c
+	win.c \
+	restore_assert.c
 
 LOCALINCL = \
 	bag.h \
@@ -87,7 +88,8 @@ LOCALINCL = \
 	namreg.h \
 	node.h \
 	tree.h \
-	win.h
+	win.h \
+	restore_assert.h
 
 LTCOMMAND = xfsrestore
 

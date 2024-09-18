@@ -866,7 +866,7 @@ bool_t restore_rootdir_permissions;
 bool_t need_fixrootdir;
 char *media_change_alert_program = NULL;
 size_t perssz;
-
+int workaround_assert;
 
 /* definition of locally defined static variables *****************************/
 
@@ -1192,6 +1192,9 @@ content_init(int argc, char *argv[], size64_t vmsz)
 			break;
 		case GETOPT_FIXROOTDIR:
 			need_fixrootdir = BOOL_TRUE;
+			break;
+		case GETOPT_WORKAROUND:
+			workaround_assert = 1;
 			break;
 		}
 	}

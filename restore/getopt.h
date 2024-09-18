@@ -26,7 +26,7 @@
  * purpose is to contain that command string.
  */
 
-#define GETOPT_CMDSTRING	"a:b:c:def:himn:op:qrs:tv:wxABCDEFG:H:I:JKL:M:NO:PQRS:TUVWX:Y:"
+#define GETOPT_CMDSTRING	"a:b:c:def:himn:op:qrs:tv:wxzABCDEFG:H:I:JKL:M:NO:PQRS:TUVWX:Y:"
 
 #define GETOPT_WORKSPACE	'a'	/* workspace dir (content.c) */
 #define GETOPT_BLOCKSIZE        'b'     /* blocksize for rmt */
@@ -53,7 +53,7 @@
 #define	GETOPT_SMALLWINDOW	'w'	/* use a small window for dir entries */
 #define GETOPT_FIXROOTDIR	'x'	/* try to fix rootdir due to bulkstat misuse */
 /*				'y' */
-/*				'z' */
+#define GETOPT_WORKAROUND	'z'	/* enable workaroundz */
 #define	GETOPT_NOEXTATTR	'A'	/* do not restore ext. file attr. */
 #define GETOPT_ROOTPERM		'B'	/* restore ownership and permissions for root directory */
 #define GETOPT_RECCHKSUM	'C'	/* use record checksums */

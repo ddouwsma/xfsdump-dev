@@ -50,4 +50,8 @@ typedef unsigned short umode_t;
 #define NBBY 8
 #endif
 
+#if defined(assert) && defined(RESTORE)
+#include "../restore/restore_assert.h"
+#endif
+
 #endif	/* __CONFIG_H__ */
