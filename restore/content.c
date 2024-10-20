@@ -867,6 +867,7 @@ bool_t need_fixrootdir;
 char *media_change_alert_program = NULL;
 size_t perssz;
 int workaround_assert;
+int workaround_assert_test;
 
 /* definition of locally defined static variables *****************************/
 
@@ -964,8 +965,18 @@ content_init(int argc, char *argv[], size64_t vmsz)
 	need_fixrootdir = BOOL_FALSE;
 	optind = 1;
 	opterr = 0;
-	while ((c = getopt(argc, argv, GETOPT_CMDSTRING)) != EOF) {
+
+	int option_index;
+	static struct option long_options[] = {
+	   {"workaround-assert",      no_argument, NULL, 'z' },
+	   {"workaround-assert-test", no_argument, &workaround_assert_test, 1 },
+	};
+
+	while ((c = getopt_long(argc, argv, GETOPT_CMDSTRING,
+				long_options, &option_index)) != EOF) {
 		switch (c) {
+		case 0:
+			break;
 		case GETOPT_TOC:
 			tranp->t_toconlypr = BOOL_TRUE;
 			break;
@@ -1198,6 +1209,8 @@ content_init(int argc, char *argv[], size64_t vmsz)
 			break;
 		}
 	}
+
+	assert(!workaround_assert_test);
 
 	/* command line option error checking
 	 */
