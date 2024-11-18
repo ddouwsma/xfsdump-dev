@@ -1343,13 +1343,11 @@ noref_elim_recurse(nh_t parh,
 		grandcldh = cldp->n_cldh;
 		nextcldh = cldp->n_sibh;
 
-#ifdef TREE_DEBUG
 		ok = Node2path(cldh, path1, _("noref debug"));
-		mlog(MLOG_TRACE | MLOG_TREE,
+		mlog(MLOG_NITTY | MLOG_TREE,
 		      "noref: %s: isdir = %d, isreal = %d, isref = %d, "
 		      "isrenamedir = %d\n",
 		      path1, isdirpr, isrealpr, isrefpr, isrenamepr);
-#endif
 
 		Node_unmap(cldh, &cldp);
 
@@ -3627,11 +3625,9 @@ adopt(nh_t parh, nh_t cldh, nrh_t nrh)
 	node_t *cldp;
 	node_t *sibp;
 
-#ifdef TREE_DEBUG
-	mlog(MLOG_DEBUG | MLOG_TREE,
+	mlog(MLOG_NITTY | MLOG_TREE,
 	   "adopt(parent=%llu,child=%llu,node=%llu): \n",
 	   parh, cldh, nrh);
-#endif
 
 	/* fix up our child - put at front of child list */
 	cldp = Node_map(cldh);
@@ -3933,10 +3929,8 @@ link_in(nh_t nh)
 	gen_t gen;
 	nh_t hardh;
 
-#ifdef TREE_DEBUG
-	mlog(MLOG_DEBUG | MLOG_TREE,
+	mlog(MLOG_NITTY | MLOG_TREE,
 	    "link_in(%llu): map in node\n", nh);
-#endif
 
 	/* map in the node to read ino and gen
 	 */
@@ -3952,18 +3946,14 @@ link_in(nh_t nh)
 	 * of hard link (lnk) list.
 	 */
 	if (hardh == NH_NULL) {
-#ifdef TREE_DEBUG
-		mlog(MLOG_DEBUG | MLOG_TREE,
+		mlog(MLOG_NITTY | MLOG_TREE,
 		    "link_in(): hash node in for ino %llu\n", ino);
-#endif
 		hash_in(nh);
 	} else {
 		nh_t prevh = hardh;
 		node_t *prevp = Node_map(prevh);
-#ifdef TREE_DEBUG
-		mlog(MLOG_DEBUG | MLOG_TREE,
+		mlog(MLOG_NITTY | MLOG_TREE,
 		    "link_in(): put at end of hash list\n");
-#endif
 		while (prevp->n_lnkh != NH_NULL) {
 			nh_t nexth = prevp->n_lnkh;
 			Node_unmap(prevh, &prevp);
@@ -3979,10 +3969,8 @@ link_in(nh_t nh)
 	 */
 	np->n_lnkh = NH_NULL;
 	Node_unmap(nh, &np);
-#ifdef TREE_DEBUG
-	mlog(MLOG_DEBUG | MLOG_TREE,
+	mlog(MLOG_NITTY | MLOG_TREE,
 	    "link_in(%llu): UNmap in node\n", nh);
-#endif
 }
 
 static void
@@ -4374,11 +4362,9 @@ hash_find(xfs_ino_t ino, gen_t gen)
 		return NH_NULL;
 	}
 
-#ifdef TREE_DEBUG
-	mlog(MLOG_DEBUG | MLOG_TREE,
+	mlog(MLOG_NITTY | MLOG_TREE,
 	     "hash_find(%llu,%u): traversing hash link list\n",
 		ino, gen);
-#endif
 
 	/* walk the list until found.
 	 */
@@ -4394,10 +4380,9 @@ hash_find(xfs_ino_t ino, gen_t gen)
 	}
 	Node_unmap(nh, &np);
 
-#ifdef TREE_DEBUG
-	mlog(MLOG_DEBUG | MLOG_TREE,
+	mlog(MLOG_NITTY | MLOG_TREE,
 	    "hash_find(): return nh = %llu\n", nh);
-#endif
+
 	return nh;
 }
 

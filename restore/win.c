@@ -185,10 +185,9 @@ win_map(segix_t segix, void **pp)
 
 	CRITICAL_BEGIN();
 
-#ifdef TREE_DEBUG
-	mlog(MLOG_DEBUG | MLOG_TREE | MLOG_NOLOCK,
+	mlog(MLOG_NITTY | MLOG_TREE | MLOG_NOLOCK,
 	     "win_map(segix=%u,addr=%p)\n", segix, pp);
-#endif
+
 	/* resize the array if necessary */
 	if (segix >= tranp->t_segmaplen)
 		win_segmap_resize(segix);
@@ -198,10 +197,8 @@ win_map(segix_t segix, void **pp)
 	 */
 	winp = tranp->t_segmap[segix];
 	if (winp) {
-#ifdef TREE_DEBUG
-		mlog(MLOG_DEBUG | MLOG_TREE | MLOG_NOLOCK,
+		mlog(MLOG_NITTY | MLOG_TREE | MLOG_NOLOCK,
 		     "win_map(): requested segment already mapped\n");
-#endif
 		if (winp->w_refcnt == 0) {
 			assert(tranp->t_lruheadp);
 			assert(tranp->t_lrutailp);
@@ -238,20 +235,16 @@ win_map(segix_t segix, void **pp)
 	 * otherwise reuse any descriptor on the LRU list.
 	 */
 	if (tranp->t_wincnt < tranp->t_winmax) {
-#ifdef TREE_DEBUG
-		mlog(MLOG_DEBUG | MLOG_TREE | MLOG_NOLOCK,
+		mlog(MLOG_NITTY | MLOG_TREE | MLOG_NOLOCK,
 		     "win_map(): create a new window\n");
-#endif
 		winp = (win_t *)calloc(1, sizeof(win_t));
 		assert(winp);
 		tranp->t_wincnt++;
 	} else if (tranp->t_lruheadp) {
 		/* REFERENCED */
 		int rval;
-#ifdef TREE_DEBUG
-		mlog(MLOG_DEBUG | MLOG_TREE | MLOG_NOLOCK,
+		mlog(MLOG_NITTY | MLOG_TREE | MLOG_NOLOCK,
 		     "win_map(): get head from lru freelist & unmap\n");
-#endif
 		assert(tranp->t_lrutailp);
 		winp = tranp->t_lruheadp;
 		tranp->t_lruheadp = winp->w_nextp;
@@ -285,11 +278,9 @@ win_map(segix_t segix, void **pp)
 		OFF64MAX - segoff - (off64_t)tranp->t_segsz + 1ll);
 	assert(!(tranp->t_segsz % pgsz));
 	assert(!((tranp->t_firstoff + segoff) % (off64_t)pgsz));
-#ifdef TREE_DEBUG
-	mlog(MLOG_DEBUG | MLOG_TREE | MLOG_NOLOCK,
+	mlog(MLOG_NITTY | MLOG_TREE | MLOG_NOLOCK,
 	     "win_map(): mmap segment at %lld, size = %llu\n",
 	    (off64_t)(tranp->t_firstoff + segoff), tranp->t_segsz);
-#endif
 	tranp->t_winmmaps++;
 	winp->w_p = mmap_autogrow(
 			    tranp->t_segsz,
